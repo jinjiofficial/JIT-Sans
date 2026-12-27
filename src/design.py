@@ -261,6 +261,152 @@ def outline(stem):
         union(oval(v,h-12,w-v,426-h*.48),oval(27+v,426+h*.48,w-27-v,852-h))),R)
     put('.',dot(0,ds*.5,ds),60-12*u)
     g[' ']=(sk.Path(),306)
+
+
+    # Punctuation, symbols and marks
+    def ink(width,*pts):
+        p=sk.Path()
+        p.moveTo(*pts[0])
+        for pt in pts[1:]:
+            (p.lineTo if len(pt)==2 else p.cubicTo)(*pt)
+        p.stroke(width,sk.LineCap.BUTT_CAP,sk.LineJoin.ROUND_JOIN,4)
+        p.convertConicsToQuads(.3)
+        return sk.simplify(p)
+    t=78+u*48
+    q=62+u*39
+    put('.notdef',cut(rect(0,0,576,840),rect(q,q,576-q,840-q)),66)
+    g['\xa0']=g[' ']
+    put('·',dot(0,330,ds),72)
+    put('•',dot(0,360,258+u*54),80)
+    put('…',union(*(dot(i*294,ds/2,ds) for i in range(3))),64)
+    comma=path((0,ds),(ds,ds),(ds,12),(ds,-42,ds*.63,-101,ds*.363,-156),
+               (-6,-156),(ds*.457,0),(0,0))
+    put(',',comma,57,60)
+    put(':',union(dot(0,600-ds/2,ds),dot(0,ds/2,ds)),72)
+    put(';',union(dot(ds/2,600-ds/2,ds),comma),66)
+    bang=union(dot(0,ds/2,ds),path((-v*.58,840),(v*.58,840),(v*.4,245+u*42),(-v*.4,245+u*42)))
+    put('!',bang,93-18*u);put('¡',move(bang,0,600,1,-1),93-18*u)
+    w=510+u*96
+    quest=union(dot(w*.49,ds/2,ds),ink(v,(v/2,612),(v/2,742,w*.318,852-v/2,w/2,852-v/2),
+        (w*.733,852-v/2,w-v/2,729,w-v/2,627),
+        (w-v/2,448,.49*w,480,.49*w,303+u*36),(.49*w,246+u*36)))
+    put('?',quest,R);put('¿',move(quest,0,600,1,-1),R)
+    for c,p in [("'",rect(0,600,t+12,840)),('’',move(comma,0,840-ds)),
+                ('‘',move(comma,0,664,-1,-1)),('‚',comma)]:
+        put(c,p,60)
+        put(dict(zip("'’‘‚",'"”“„'))[c],union(p,move(p,218+u*51)),57)
+    for c,width in zip('-–—−',(360,600,1080,600)):
+        mid=312 if c in '-–—' else 354
+        put(c,rect(0,mid-t/2,width,mid+t/2),60)
+    g['\xad']=g['-']
+    put('_',rect(0,-168,624,-168+t),0)
+    put('|',rect(0,-204,t,924),120)
+    put('¦',union(rect(0,444,t,924),rect(0,-204,t,276)),120)
+    slash=slant(0,-132,393,930,t)
+    put('/',slash,24);put(chr(92),move(slash,0,0,-1,1),24)
+    put('⁄',slant(0,-12,480,852,q),-24)
+    par=ink(t,(276,-174),(140,-36,48,137,48,355),(48,568,140,756,276,894))
+    square=path((300,-174),(0,-174),(0,894),(300,894),(300,894-t),(t,894-t),(t,-174+t),(300,-174+t))
+    brace=ink(t,(350,858),(213,858,165,808,165,699),(165,516),(165,396,110,360,18,360),
+              (110,360,165,324,165,204),(165,21),(165,-88,213,-138,350,-138))
+    che=ink(t,(246,516),(54,306),(246,96))
+    less=path((0,354+t*.5),(552,603),(552,603-t),(t*1.3,354),(552,105+t),(552,105),(0,354-t*.5))
+    for a1,a2,p in [('(',')',par),('[',']',square),('{','}',brace),('‹','›',che),
+                    ('«','»',union(che,move(che,259+u*60))),('<','>',less)]:
+        put(a1,p,72,54);put(a2,move(p,0,0,-1,1),54,72)
+    for c1,c2 in [('≤','<'),('≥','>')]:
+        p=get(c2);put(c1,union(move(p,0,84),rect(p.bounds[0],6,p.bounds[2],6+t)),60)
+    minus=rect(0,354-t/2,600,354+t/2)
+    plus=union(minus,rect(300-t/2,54,300+t/2,654))
+    put('+',plus,66)
+    put('±',union(move(plus,0,78,.92),rect(0,-12,552,t-12)),66)
+    put('÷',union(minus,dot(300,138,ds),dot(300,570,ds)),66)
+    put('×',union(line(72,126,528,582,t),line(72,582,528,126,t)),78)
+    eq=union(move(minus,0,117),move(minus,0,-117))
+    put('=',eq,66);put('≠',union(eq,slant(147,0,453,708,q)),66)
+    put('~',ink(q,(0,300),(205,568,352,147,568,414)),72)
+    put('≈',union(move(get('~'),0,111),move(get('~'),0,-111)),72)
+    put('¬',union(minus,rect(600-t,108,600,354)),72)
+    put('^',chevron(570,426,False,t),48)
+    g['^']=move(get('^'),0,414),g['^'][1]
+    put('#',union(rect(60,510,732,510+t),rect(0,330-t,672,330),
+                  slant(138,0,309,840,t),slant(423,0,594,840,t)),36)
+    put('*',union(*(line(244+210*cos(b),630+210*sin(b),244-210*cos(b),630-210*sin(b),q)
+                  for b in (pi/2,pi/6,-pi/6))),42)
+    circ=cut(oval(0,486,354,852),oval(q,486+q,354-q,852-q))
+    put('°',circ,54)
+    put('%',union(circ,move(circ,522,-498),slant(154,0,722,840,q)),48)
+    put('&',ink(v*.97,(687,0),(166,548),(29,694,148,852-h/2,294,852-h/2),
+                (433,852-h/2,546,669,378,529),(260,438,60,375,60,214),
+                (60,104,156,h/2-12,292,h/2-12),(489,h/2-12,606,246,675,453)),48)
+    put('@',union(move(get('a'),190,86,.81),ink(q,(637,516),(637,211),
+        (637,34,894,117,894,365),(894,639,721,831,471,831),
+        (202,831,24,617,24,353),(24,76,208,-114,489,-114),(611,-114,714,-80,793,-24))),54)
+    put('$',union(get('S'),rect(g['S'][1]/2-q/2,-123,g['S'][1]/2+q/2,963)),54)
+    put('¢',union(get('c'),rect(g['c'][1]/2-q/2,-132,g['c'][1]/2+q/2,744)),54)
+    put('€',union(move(get('C'),0,0,.9,1),*(rect(0,y,516,y+q) for y in (298,482))),42)
+    put('£',union(ink(v,(558,606),(558,749,466,852-h/2,341,852-h/2),
+           (215,852-h/2,123,726,123,594),(123,276),(123,165,100,93,51,h/2)),
+           rect(0,0,606,h),rect(0,360,450,360+q)),48)
+    put('¥',union(get('Y'),*(rect(102,y,g['Y'][1]-102,y+q) for y in (144,294))),24)
+    def coin(D,y=420):
+        return cut(dot(0,y,D),dot(0,y,D-2*q))
+    put('¤',union(coin(540),*(line(i*148,420+j*148,i*280,420+j*280,t) for i in (-1,1) for j in (-1,1))),72)
+    put('©',union(coin(864),move(get('C'),-239,192,.54)),60)
+    put('®',union(coin(588,558),move(get('R'),-130,392,.39)),54)
+    put('™',union(move(get('T'),0,450,.46),move(get('M'),354+u*48,450,.46)),48)
+    sec=ink(t,(450,672),(450,864,69,858,69,674),(69,492,462,518,462,306),
+            (462,240,420,192,360,156))
+    put('§',union(sec,move(sec,531,690,-1,-1)),48)
+    put('¶',union(oval(0,374,462,840),rect(225,374,583,840),rect(306,-132,306+t,840),
+                  rect(583-t,-132,583,840)),51)
+    put('µ',union(get('u'),rect(l-6,-234,l-6+v,336)),l)
+    for c,num in zip('¹²³','123'): put(c,move(get(num),0,396,.53),33)
+    for c,num,den in [('¼','1','4'),('½','1','2'),('¾','3','4')]:
+        put(c,union(move(get(num),0,396,.53),move(get('⁄'),282,0),move(get(den),638,0,.53)),36)
+    for c,base in zip('ªº','ao'):
+        put(c,move(get(base),0,426,.69),42)
+    put('ƒ',union(get('f'),
+        ink(v,(132+v/2,153),(132+v/2,-51),(132+v/2,-170,99,-195,12,-195))).transform(1,0,.14,1),12)
+    for c,base in [('Æ','E'),('æ','e')]:
+        H=840 if c=='Æ' else 600
+        offset=576 if H==840 else 531
+        if c=='Æ':
+            p=union(path((0,0),(offset-d*.53,H),(offset+12,H),(offset+12,H-d),(d*1.17,0)),
+                rect(186,222,offset+60,222+h),move(get('E'),offset-L))
+        else:
+            p=union(move(a,0,0,.91,1),move(get('e'),(.91*(594+84*u))-v-r))
+        put(c,p,30 if c=='Æ' else r,r)
+    put('Ø',union(O,slant(75,-36,W-75,876,q)),R)
+    put('ø',union(o,slant(48,-30,546+84*u,630,q)),r)
+    put('Ð',union(get('D'),rect(-30,420-h/2,396,420+h/2)),36,R)
+    put('Þ',union(rect(0,0,v,840),bowl(582+84*u,153,687)),L,R)
+    put('þ',union(get('p'),rect(l,0,l+v,876)),l,r)
+    put('ð',union(move(o,0,0,1,.94),ink(v,(132,861),(423,795,558+u*43,547,550+u*39,259)),
+                 line(186,607,478,888,q)),r)
+    put('ß',ink(v,(v/2,0),(v/2,616),(v/2,753,135,852-h/2,261,852-h/2),
+                 (467+u*78,852-h/2,523+u*78,604,372+u*66,493),(306+u*66,442),
+                 (461+u*78,416,549+u*78,339,549+u*78,229),
+                 (549+u*78,90,440+u*78,h/2,295+u*78,h/2),(216+u*78,h/2)),l,r)
+    # Accents
+    acute=path((-106,0),(-12,0),(132,156),(0,156))
+    roof=path((-192,0),(-66,156),(66,156),(192,0),(87,0),(0,87),(-87,0))
+    wave=ink(54+u*21,(-177,24),(-114,225,54,-76,171,117))
+    acc={'́':acute,'̀':move(acute,0,0,-1,1),'̂':roof,'̃':wave,
+         '̈':union(dot(-123,69,108+u*42),dot(123,69,108+u*42)),
+         '̊':cut(dot(0,88,192),dot(0,88,96-u*15)),
+         '̧':ink(q,(-9,21),(-36,-69),(99,-57,108,-224,-54,-213),(-99,-213))}
+    for c,k in zip('´`¨¸','̧́̀̈'):
+        put(c,move(acc[k],0,687 if c!='¸' else 0),63)
+    put('¯',rect(0,714,447,714+q),66)
+    put('ı',rect(0,0,v,600),l+9)
+    for c in map(chr, list(range(192,256))+[376,352,353,381,382]):
+        pair=ud.normalize('NFD',c)
+        if len(pair)!=2:continue
+        base,k=pair
+        if k=='̌':acc[k]=move(roof,0,156,1,-1)
+        p,adv=g['ı' if base=='i' else base]
+        dy=0 if k=='̧' else (921 if base.isupper() else 693)
+        mark=move(acc[k],adv/2,dy)
+        g[c]=union(p,mark),adv
     return g
-
-
