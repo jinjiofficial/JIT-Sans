@@ -134,3 +134,7 @@ h2{font-size:clamp(30px,8.2vw,48px)}
   #steps button:after{width:2.6vw}
   .download{font-size:13px;gap:.7em}
 }
+
+.variable-link{margin-top:2em;text-decoration:underline;text-underline-offset:.25em}
+@media(max-width:930px){nav{gap:1.4vw}}
+@media(max-width:380px){nav{font-size:12px}}

@@ -8,7 +8,7 @@ JIT STUDIO · GEOMETRY. CLARITY. SIX.
 
 - **데스크톱**에서 JITSans-Variable.ttf를 설치한 후 앱에서 JIT Sans Variable을 찾으세요. 기존 JIT Sans와 함께 설치할 수 있도록 패밀리 이름을 구분했습니다. 임의 굵기를 조절하려면 앱에서 가변 글꼴을 지원해야 합니다.
 - **웹**에서는 jit-variable.css와 JITSans-Variable.woff2를 같은 폴더에 두고 스타일시트를 연결합니다.
-- **견본**은 압축을 풀고 index.html을 열면 됩니다. 슬라이더는 1씩 움직이고 Animate를 누르면 굵기를 연속으로 바꿔 볼 수 있습니다. 비교 행을 누르면 그 굵기로 전환합니다.
+- **견본**은 압축을 풀고 index.html을 열면 됩니다. 슬라이더는 1씩 움직이고 굵기가 자동으로 순환합니다. Pause 또는 슬라이더로 멈추고 Animate로 다시 시작합니다. 시스템의 동작 줄이기가 켜져 있으면 수동으로 시작합니다. 비교 행을 누르면 그 굵기로 전환합니다.
 
 ```html
 <link rel="stylesheet" href="./jit-variable.css">
@@ -38,9 +38,9 @@ python build.py
 python variable.py
 python scripts/check_variable.py
 python scripts/variable_specimen.py
-python scripts/proof_variable.py
 python scripts/windows.py --variable
 python scripts/package_variable.py
+python scripts/proof_variable.py
 ```
 
-Windows 검사는 Windows 전용이고 브라우저 검사에는 Chrome이 필요합니다. 이 빌드는 로컬 작업본입니다. 공개 v0.1.0 릴리스와 기존 홈페이지에는 반영하지 않았습니다.
+Windows 검사는 Windows 전용이고 브라우저 검사에는 Chrome이 필요합니다. [공식 Variable 탭](https://jinjiofficial.github.io/JIT-Sans/variable/)에서 사용할 수 있습니다.

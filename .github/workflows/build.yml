@@ -24,7 +24,13 @@ jobs:
       - run: python scripts/windows.py
       - run: python scripts/export_ufo.py
       - run: python scripts/assets.py
+      - run: python variable.py
+      - run: python scripts/check_variable.py
+      - run: python scripts/windows.py --variable
+      - run: python scripts/variable_specimen.py
+      - run: python scripts/package_variable.py
       - run: python scripts/web_test.py
+      - run: python scripts/proof_variable.py
       - uses: actions/upload-artifact@v4
         with:
           name: jit-sans

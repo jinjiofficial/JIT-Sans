@@ -1,4 +1,8 @@
-# JIT Sans v0.1.0
+# JIT Sans
+
+[Variable v0.2.0](https://jinjiofficial.github.io/JIT-Sans/variable/) · [가변 글꼴 설치와 빌드](variable/README.md) · [Variable ZIP](https://jinjiofficial.github.io/JIT-Sans/variable/JIT-Sans-Variable-0.2.0.zip)
+
+## Static v0.1.0
 
 **GEOMETRY. CLARITY. SIX.**
 

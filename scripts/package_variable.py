@@ -29,3 +29,19 @@ with zipfile.ZipFile(archive) as z:
     assert z.testzip() is None
     for p in files:assert z.read(p.name)==p.read_bytes()
 print('PASS',archive,archive.stat().st_size)
+
+# Use the same navigation on both Pages views, keeping the offline kit independent.
+site=Path('docs/variable')
+site.mkdir(exist_ok=True)
+for p in [src/'jit-variable.css',src/'JITSans-Variable.woff2',src/'JITSans-Variable.ttf',
+          src/'OFL.txt',archive]:
+    shutil.copyfile(p,site/p.name)
+home=Path('docs/index.html').read_text(encoding='utf8')
+nav=home[home.index('<nav>'):home.index('</nav>')+6]
+nav=nav.replace('href="#','href="../index.html#').replace('href="variable/index.html"','href="./index.html" aria-current="page"')
+page=(src/'index.html').read_text(encoding='utf8').replace('<!-- site-nav -->',nav)
+page=page.replace('<!-- site-zip -->',f'<a href="{archive.name}" download>ZIP</a>')
+page=page.replace('<div class="logo">','<a href="../index.html" class="logo">').replace('JIT STUDIO</div>','JIT STUDIO</a>')
+page=page.replace('href="JITSans-Variable.ttf" download>Get TTF',f'href="{archive.name}" download>Get ZIP')
+page=page.replace(f'href="{archive.name}" download>ZIP','href="JITSans-Variable.ttf" download>TTF')
+(site/'index.html').write_bytes(page.encode('utf8'))
