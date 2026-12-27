@@ -42,6 +42,8 @@ def test():
         style=f['name'].getDebugName(17)
         weight=STYLES[style][0]
         assert f['OS/2'].usWeightClass==weight
+        assert (f['head'].unitsPerEm,f['OS/2'].sCapHeight,f['OS/2'].sxHeight)==(1200,840,600)
+        if 'CFF ' in f:assert abs(f['CFF '].cff.topDictIndex[0].FontMatrix[0]-1/1200)<1e-9
         assert bool(f['head'].macStyle&1)==(weight==700)
         assert bool(f['OS/2'].fsSelection&32)==(weight==700)
         key=file.suffix,f['name'].getDebugName(6)
@@ -80,3 +82,4 @@ def test():
     assert len(seen)==18 and not bad,len(bad)
     print('PASS: OTS, metadata, coverage, HarfBuzz, sampled contours')
 if __name__=='__main__':test()
+

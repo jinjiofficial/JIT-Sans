@@ -104,7 +104,7 @@ def build(style,tt=True):
     fb.setupOS2(version=4,ulCodePageRange1=1,ulCodePageRange2=0,usWeightClass=weight,fsType=0,achVendID='JITS',fsSelection=128+(32 if bold else 64),
         sTypoAscender=1140,sTypoDescender=-324,sTypoLineGap=0,usWinAscent=1140,usWinDescent=324,sxHeight=600,sCapHeight=840)
     fb.setupPost(underlinePosition=-138,underlineThickness=72)
-    fb.setupHead(fontRevision=.1,macStyle=int(bold),created=3881174400,modified=3881174400)
+    fb.setupHead(unitsPerEm=1200,fontRevision=.1,macStyle=int(bold),created=3881174400,modified=3881174400)
     addOpenTypeFeaturesFromString(fb.font,features(raw,stem))
     dest=OUT/(ps+('.ttf' if tt else '.otf'))
     fb.save(dest)
@@ -114,3 +114,4 @@ def build(style,tt=True):
 if __name__=='__main__':
     for name in sys.argv[1:] or STYLES:
         build(name);build(name,False)
+
