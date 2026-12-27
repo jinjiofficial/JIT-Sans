@@ -12,7 +12,8 @@ import sys, os, unicodedata as ud
 os.environ['SOURCE_DATE_EPOCH']='1798329600'
 OUT=Path('docs/fonts')
 OUT.mkdir(parents=True,exist_ok=True)
-STYLES={'Regular':(400,90)}
+STYLES={'Regular':(400,90),'Light':(300,60),'Medium':(500,111),
+        'SemiBold':(600,132),'Bold':(700,150),'Black':(900,180)}
 def gn(c):
     return UV2AGL.get(ord(c),'uni%04X'%ord(c)) if len(c)==1 else c
 def features(g,stem):
@@ -74,7 +75,14 @@ def build(style,tt=True):
     bold=weight==700
     linked=weight in (400,700)
     notice='Copyright (c) 2026 JIT STUDIO'
-    if tt:fb.setupGlyf(glyphs)
+    if tt:
+        from fontTools.ttLib import newTable
+        from fontTools.ttLib.tables.ttProgram import Program
+        fb.setupGlyf(glyphs)
+        prep=fb.font['prep']=newTable('prep')
+        prep.program=Program()
+        prep.program.fromBytecode(bytes.fromhex('B8 01 FF 85 B0 04 8D'))
+        fb.font['maxp'].maxStackElements=1
     else:fb.setupCFF(ps,dict(FullName=full,FamilyName=fam,Weight=style,version='0.100',Notice=notice),glyphs,{})
     fb.setupHorizontalMetrics(metrics);fb.setupHorizontalHeader(ascent=1140,descent=-324,lineGap=0)
     fb.setupNameTable(dict(familyName=fam if linked else full,styleName=style if linked else 'Regular',
@@ -82,10 +90,10 @@ def build(style,tt=True):
         uniqueFontIdentifier='0.100;JITS;'+ps,version='Version 0.100; JIT Sans 0.1.0',manufacturer='JIT STUDIO',
         designer='JIT STUDIO',description='GEOMETRY. CLARITY. SIX.',copyright=notice,
         licenseDescription='This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org',
-        licenseInfoURL='https://openfontlicense.org'))
-    fb.setupOS2(version=4,usWeightClass=weight,fsType=0,achVendID='JITS',fsSelection=128+(32 if bold else 64),
+        licenseInfoURL='https://openfontlicense.org'),mac=False)
+    fb.setupOS2(version=4,ulCodePageRange1=1,ulCodePageRange2=0,usWeightClass=weight,fsType=0,achVendID='JITS',fsSelection=128+(32 if bold else 64),
         sTypoAscender=1140,sTypoDescender=-324,sTypoLineGap=0,usWinAscent=1140,usWinDescent=324,sxHeight=600,sCapHeight=840)
-    fb.setupPost(underlinePosition=-138,underlineThickness=round(stem*.8))
+    fb.setupPost(underlinePosition=-138,underlineThickness=72)
     fb.setupHead(fontRevision=.1,macStyle=int(bold),created=3881174400,modified=3881174400)
     addOpenTypeFeaturesFromString(fb.font,features(raw,stem))
     dest=OUT/(ps+('.ttf' if tt else '.otf'))
