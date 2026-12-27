@@ -10,11 +10,12 @@
 - [x] UFO3 내보내기, 실제 글꼴로 만든 견본, 웹사이트와 설치 ZIP을 재생성하고 별도 가상환경에서 동일 결과를 확인했습니다.
 - [x] GitHub Actions 빌드, 태그 릴리스 및 Pages 워크플로를 작성했습니다. 로컬에서 YAML 구문과 빌드 스크립트를 확인했습니다.
 
-## 공개 배포 대기
+## 공개 배포
 
-- [ ] 인증된 GitHub 연결이 없습니다. 공개 API와 비로그인 웹에서 jinjiofficial/JIT-Sans가 404를 반환했습니다. 비공개 저장소 유무는 알 수 없습니다. 원격 저장소 생성, 푸시, GitHub Release 및 Pages 게시를 하지 않았습니다.
-- [ ] 다음 세션에서는 인증된 계정과 소유자 권한을 확인하고 기존 원격의 파일·브랜치·태그·릴리스를 먼저 검토하세요. 기존 저장소가 있다면 내용을 보존하고 변경 사항을 검토해 병합합니다. 기존 태그나 브랜치를 강제로 바꾸지 마세요.
-- [ ] 새 저장소는 비어 있는 상태로 연결하고 Pages의 배포 원본을 GitHub Actions로 설정합니다. main 빌드와 Pages 배포를 확인하고 v0.1.0 태그를 푸시합니다. 릴리스 작업은 같은 태그의 기존 릴리스를 덮어쓰지 않습니다. 원격 워크플로 실행과 다운로드 검증은 아직 남아 있습니다.
+- [x] [GitHub 저장소](https://github.com/jinjiofficial/JIT-Sans)에 개발 커밋 9개와 v0.1.0 태그를 푸시했습니다. 태그 대상은 c5ec98f입니다.
+- [x] [Windows 빌드와 Pages 배포](https://github.com/jinjiofficial/JIT-Sans/actions/runs/52087652887)가 성공했습니다. [홈페이지](https://jinjiofficial.github.io/JIT-Sans/)에서 여섯 WOFF2의 체크섬을 확인했습니다.
+- [x] 태그 전용 워크플로는 별도 실행되지 않아 [릴리스](https://github.com/jinjiofficial/JIT-Sans/releases/tag/v0.1.0)를 GitHub API로 게시했습니다. 첨부 파일 22개를 로컬과 대조했습니다.
+- [x] 최초 Pages 빌드의 설치 설명서 줄바꿈 차이를 발견해 원본 ZIP의 INSTALL.md를 복원하고 Git의 자동 줄바꿈 변환을 비활성화했습니다.
 
 ## 다음 버전
 

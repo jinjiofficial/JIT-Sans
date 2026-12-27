@@ -6,6 +6,8 @@ JIT STUDIO의 영문 기하학 산세리프입니다. 대문자 J의 짧은 아�
 
 ![JIT Sans](specimens/JIT-Sans.png)
 
+[공식 홈페이지](https://jinjiofficial.github.io/JIT-Sans/) · [GitHub Release](https://github.com/jinjiofficial/JIT-Sans/releases/tag/v0.1.0)
+
 ## 사용하기
 
 - [글꼴 18개와 CSS, 설치 가이드, 라이선스가 들어 있는 ZIP](docs/JIT-Sans-0.1.0.zip)

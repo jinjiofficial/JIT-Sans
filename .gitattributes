@@ -1,0 +1,3 @@
+# Preserve the exact release package inputs across Git checkouts.
+INSTALL.md -text
+OFL.txt -text
