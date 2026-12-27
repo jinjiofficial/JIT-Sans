@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JIT Sans — JIT STUDIO</title>
+<meta name="description" content="Try JIT Sans, a geometric typeface from JIT STUDIO. Six weights for desktop and web.">
+<link rel="stylesheet" href="jit-sans.css"><link rel="stylesheet" href="site.css">
+<script defer src="data.js"></script><script defer src="site.js"></script>
+</head>
+<body id="top">
+<svg hidden xmlns="http://www.w3.org/2000/svg"><symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18M13 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol></svg>
+<header class="row">
+<a class="brand" href="#top"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M15 1h6v34h-6zM15 1h6v34h-6z" fill="currentColor"/><path id="arm" d="M15 1h6v34h-6z" fill="currentColor" transform="rotate(60 18 18)"/><use href="#arm" transform="rotate(60 18 18)"/></svg>JIT STUDIO</a>
+<nav><a href="#try">Type tester</a><a href="#weights">Weights</a><a href="#glyphs">Glyphs</a><a href="#about">About</a></nav>
+<div class="tools"><button id="theme" aria-label="Switch theme" title="Switch theme"><span></span></button><a class="button" href="#download">Download <svg class="down"><use href="#arrow"/></svg></a></div>
+</header>
+<main>
+<div id="hero">
+<div class="row small"><span>GEOMETRY. CLARITY. SIX.</span><span>V0.1.0</span></div>
+<div class="title"><h1>JIT SANS</h1></div>
+<div class="row meta"><div class="chooser"><button id="prev" aria-label="Previous weight"><svg class="back"><use href="#arrow"/></svg></button><button id="next" aria-label="Next weight"><svg><use href="#arrow"/></svg></button><span id="current" aria-live="polite">Medium &nbsp; 500</span></div>
+<div id="steps" aria-label="Select headline weight"></div>
+<span class="note">Geometric sans serif &nbsp; / &nbsp; Six weights</span></div>
+</div>
+<section id="try">
+<div class="row"><h2>Type tester</h2><button class="reset" id="reset">Reset</button></div>
+<div class="controls">
+<label>Weight <select id="weight"></select></label>
+<label>Size <output id="sizeVal" for="size"></output><input type="range" id="size" min="12" max="192" step="1"></label>
+<label>Tracking <output id="trackVal" for="track"></output><input type="range" id="track" min="-6" max="24"></label>
+<label class="tn"><input type="checkbox" id="tnum">Tabular figures</label>
+</div>
+<textarea id="sample" aria-label="Text to preview" maxlength="1000" placeholder="Type here" spellcheck="false" rows="2"></textarea>
+<div class="row samples"><div><button id="pangram">Pangram</button><button id="brand">Studio</button><button id="numbers">Figures</button></div><span id="status" role="status"></span></div>
+</section>
+<section id="weights"><div class="row"><h2>Six weights</h2><label class="compare"><input type="checkbox" id="mirror">Use my text</label></div><div id="comparison"></div></section>
+<section id="glyphs">
+<div class="row"><h2>Glyphs</h2><span id="total">225 characters</span></div>
+<div class="lookup"><input type="search" placeholder="Search by character, name or U+ code" id="find" aria-label="Search glyphs">
+<select id="gweight" aria-label="Glyph weight"></select></div>
+<div class="catalog"><div class="inspect"><div id="char"></div><div id="code"></div><div id="name"></div><button id="insert">Try this glyph <svg><use href="#arrow"/></svg></button></div>
+<div id="grid"></div></div>
+</section>
+<section id="about">
+<div><p class="small">DESIGN NOTES &nbsp; / &nbsp; 01</p><h2>Rule of Six</h2>
+<p>JIT Sans is a geometric typeface by JIT STUDIO for software, websites and brand identities. Look for the long bar of the J, the flat ends of the S and the dot inside the zero.</p>
+<p>The outlines begin on a six-unit grid. Round letters reach 12 units beyond the baseline so they sit level with flat ones. Slightly thinner horizontal strokes keep the letters even as the weight changes.</p>
+<dl><div><dt>Units per em</dt><dd>1200</dd></div><div><dt>Cap height</dt><dd>840</dd></div><div><dt>x-height</dt><dd>600</dd></div></dl>
+</div>
+<figure><img src="six.svg" alt="Bézier outline and handles of the Regular six"><figcaption>REGULAR &nbsp; / &nbsp; U+0036</figcaption></figure>
+</section>
+<section id="download"><div class="row"><h2>Download</h2><span>V0.1.0</span></div>
+<a class="get" href="JIT-Sans-0.1.0.zip" download>Get the family <svg class="down"><use href="#arrow"/></svg></a>
+<div class="row note"><span>18 files &nbsp; / &nbsp; TTF, OTF, WOFF2</span><a href="SHA256SUMS.txt" download>SHA-256</a></div>
+<div id="files"></div>
+<details><summary>Desktop installation</summary><p>Unzip the package and install one desktop format. TTF and OTF share the same style names. On Windows select the six TTFs, right-click and choose Install. On macOS open them in Font Book. On Linux copy them to ~/.local/share/fonts/ and run fc-cache -f.</p></details>
+<details><summary>Web installation</summary><p>Keep the fonts directory next to jit-sans.css. Link that stylesheet in your page and use font-family: 'JIT Sans', sans-serif. Use font-variant-numeric: tabular-nums for aligned numbers. The six static weights run from 300 to 900, excluding 800.</p></details>
+<details><summary>License</summary><p>JIT Sans is available under the SIL Open Font License 1.1. You can use it in commercial and personal projects. Include the copyright and license when redistributing the font. <a href="OFL.txt">Read the full license</a>.</p></details>
+</section></main>
+<footer class="row"><span>© 2026 JIT STUDIO</span><a href="#top">Back to top <svg class="up"><use href="#arrow"/></svg></a></footer>
+</body></html>
