@@ -1,0 +1,16 @@
+Start ... running 702 individual check executions.
+JITSans-Black.otf: opentype/unitsperem: WARN [suboptimal]
+JITSans-Bold.otf: opentype/unitsperem: WARN [suboptimal]
+JITSans-Light.otf: opentype/unitsperem: WARN [suboptimal]
+JITSans-Medium.otf: opentype/unitsperem: WARN [suboptimal]
+JITSans-Regular.otf: opentype/unitsperem: WARN [suboptimal]
+JITSans-SemiBold.otf: opentype/unitsperem: WARN [suboptimal]
+JITSans-Black.otf: soft_hyphen: WARN [softhyphen]
+JITSans-Bold.otf: soft_hyphen: WARN [softhyphen]
+JITSans-Light.otf: soft_hyphen: WARN [softhyphen]
+JITSans-Medium.otf: soft_hyphen: WARN [softhyphen]
+JITSans-Regular.otf: soft_hyphen: WARN [softhyphen]
+JITSans-SemiBold.otf: soft_hyphen: WARN [softhyphen]
+
+ ERROR: 0 FATAL: 0 FAIL: 0 WARN: 12 INFO: 18 SKIP: 302 PASS: 370
+A report in JSON format has been saved to ".build/fb-otf.json"

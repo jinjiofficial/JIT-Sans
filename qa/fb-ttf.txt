@@ -1,0 +1,22 @@
+Start ... running 702 individual check executions.
+JITSans-Black.ttf: opentype/unitsperem: WARN [suboptimal]
+JITSans-Bold.ttf: opentype/unitsperem: WARN [suboptimal]
+JITSans-Light.ttf: opentype/unitsperem: WARN [suboptimal]
+JITSans-Medium.ttf: opentype/unitsperem: WARN [suboptimal]
+JITSans-Regular.ttf: opentype/unitsperem: WARN [suboptimal]
+JITSans-SemiBold.ttf: opentype/unitsperem: WARN [suboptimal]
+JITSans-Black.ttf: contour_count: WARN [contour-count]
+JITSans-Bold.ttf: contour_count: WARN [contour-count]
+JITSans-Light.ttf: contour_count: WARN [contour-count]
+JITSans-Medium.ttf: contour_count: WARN [contour-count]
+JITSans-Regular.ttf: contour_count: WARN [contour-count]
+JITSans-SemiBold.ttf: contour_count: WARN [contour-count]
+JITSans-Black.ttf: soft_hyphen: WARN [softhyphen]
+JITSans-Bold.ttf: soft_hyphen: WARN [softhyphen]
+JITSans-Light.ttf: soft_hyphen: WARN [softhyphen]
+JITSans-Medium.ttf: soft_hyphen: WARN [softhyphen]
+JITSans-Regular.ttf: soft_hyphen: WARN [softhyphen]
+JITSans-SemiBold.ttf: soft_hyphen: WARN [softhyphen]
+
+ ERROR: 0 FATAL: 0 FAIL: 0 WARN: 18 INFO: 18 SKIP: 254 PASS: 412
+A report in JSON format has been saved to ".build/fb-ttf.json"
