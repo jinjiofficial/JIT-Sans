@@ -1,0 +1,31 @@
+"""Package the variable build and an independent offline type tester."""
+from pathlib import Path
+import zipfile,base64,hashlib,shutil
+
+src=Path('variable')
+dest=Path('.build')
+dest.mkdir(exist_ok=True)
+shutil.copyfile('OFL.txt',src/'OFL.txt')
+shutil.copyfile(dest/'intermediate.png',src/'Intermediate.png')
+def data(name,mime):
+    return 'data:'+mime+';base64,'+base64.b64encode((src/name).read_bytes()).decode('ascii')
+html=(src/'index.html').read_text(encoding='utf8')
+css=(src/'jit-variable.css').read_text(encoding='utf8')
+woff=data('JITSans-Variable.woff2','font/woff2')
+css=css.replace('./JITSans-Variable.woff2',woff)
+html=html.replace('<link rel="stylesheet" href="jit-variable.css">','<style>'+css+'</style>')
+for name,mime in [('JITSans-Variable.ttf','font/ttf'),('JITSans-Variable.woff2','font/woff2'),('OFL.txt','text/plain')]:
+    html=html.replace(f'href="{name}" download',f'href="{data(name,mime)}" download="{name}"')
+html=html.replace('href="OFL.txt"','href="'+data('OFL.txt','text/plain')+'" download="OFL.txt"')
+(dest/'JIT-Sans-Variable-Tester.html').write_bytes(html.encode('utf8'))
+files=sorted(p for p in src.iterdir() if p.name!='SHA256SUMS.txt' and p.is_file())
+manifest=src/'SHA256SUMS.txt'
+manifest.write_bytes(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.name+'\n' for p in files).encode())
+archive=dest/'JIT-Sans-Variable-0.2.0.zip'
+with zipfile.ZipFile(archive,'w') as z:
+    for p in files+[manifest]:
+        z.writestr(zipfile.ZipInfo(p.name,(2026,12,27,0,0,0)),p.read_bytes(),compress_type=zipfile.ZIP_DEFLATED)
+with zipfile.ZipFile(archive) as z:
+    assert z.testzip() is None
+    for p in files:assert z.read(p.name)==p.read_bytes()
+print('PASS',archive,archive.stat().st_size)

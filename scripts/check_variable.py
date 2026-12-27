@@ -9,7 +9,12 @@ from fontTools.varLib.instancer import instantiateVariableFont
 from io import BytesIO
 
 weights=range(300,901)
-axis=[{'wght':float(np.interp(w,WEIGHTS,[-1,0,.25,.5,.75,1]))} for w in weights]
+def positions(f):
+    from fontTools.varLib.models import normalizeValue,piecewiseLinearMap
+    from fontTools.misc.fixedTools import floatToFixedToFloat
+    def grid(v):return floatToFixedToFloat(v,14)
+    table=f['avar'].segments['wght']
+    return [{'wght':grid(piecewiseLinearMap(grid(normalizeValue(w,(300,400,900))),table))} for w in weights]
 def path_samples(coords,flags):
     # TTGlyphPen output uses explicit on-curves; sample each Bezier 12 times.
     assert flags[0]&1
@@ -28,6 +33,7 @@ def path_samples(coords,flags):
     return np.concatenate(segs,axis=1)
 
 def scan(f):
+    axis=positions(f)
     errors=[]
     for k in f.getGlyphOrder():
         gl=f['glyf'][k]
@@ -77,6 +83,10 @@ def run():
         h=hb.Font(hb.Face(b.getvalue()))
         for w in weights:
             h.set_variations({'wght':w})
+            if w in WEIGHTS:
+                metrics=original[WEIGHTS.index(w)]['hmtx']
+                for gid,k in enumerate(f.getGlyphOrder()):
+                    assert h.get_glyph_h_advance(gid)==metrics[k][0],(w,k)
             assert len(set(shape(h,'0123456789',tnum=True)))==1
             assert len(set(shape(h,'0123456789')))>1
             for s in 'AV VA AW WA To Ta Te Yo Ya LT LY FA PA'.split():

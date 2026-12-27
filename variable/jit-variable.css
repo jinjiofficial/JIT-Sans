@@ -1,0 +1,7 @@
+@font-face {
+  font-family: "JIT Sans Variable";
+  src: url("./JITSans-Variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+}

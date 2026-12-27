@@ -2,6 +2,7 @@
 import ctypes as c
 from ctypes import wintypes as w
 from pathlib import Path
+import sys
 from fontTools.ttLib import TTFont
 from PIL import Image
 g=c.windll.gdi32
@@ -25,14 +26,15 @@ ptr=H()
 bmp=api('CreateDIBSection',H,H,H,w.DWORD,H,H,w.DWORD)(dc,c.byref(info),0,c.byref(ptr),None,0)
 old=select(dc,bmp)
 folder=Path('.build');folder.mkdir(exist_ok=True)
-for ext in ('ttf','otf'):
-    paths=sorted(Path('docs/fonts').glob('*.'+ext),key=lambda f:TTFont(f)['OS/2'].usWeightClass)
+variable='--variable' in sys.argv
+for ext in (('ttf',) if variable else ('ttf','otf')):
+    paths=sorted(Path('variable' if variable else 'docs/fonts').glob('*.'+ext),key=lambda f:TTFont(f)['OS/2'].usWeightClass)
     c.memset(ptr,255,width*height*4)
     added=[]
     try:
         for path in paths:
             src=str(path.resolve())
-            assert g.AddFontResourceExW(src,16,None)==1,path
+            assert g.AddFontResourceExW(src,16,None)>0,path
             added.append(src)
         for i,path in enumerate(paths):
             f=TTFont(path)
@@ -54,7 +56,7 @@ for ext in ('ttf','otf'):
         g.GdiFlush()
         im=Image.frombytes('RGB',(width,height),c.string_at(ptr,width*height*4),'raw','BGRX')
         assert im.getextrema()[0][0]<64
-        im.save(folder/('GDI-'+ext+'.png'))
+        im.save(folder/('GDI-'+('variable-' if variable else '')+ext+'.png'))
     finally:
         for src in added:assert g.RemoveFontResourceExW(src,16,None)
 select(dc,old);delete(bmp);api('DeleteDC',c.c_int,H)(dc)
