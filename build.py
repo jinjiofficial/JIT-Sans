@@ -24,8 +24,8 @@ def features(g,stem):
                 if x in g and y in g: rules[x,y]=round(k*(1-(stem-90)*.0029))
     group('A','VWY',-70)
     group('VWY','A',-72)
-    group('AT','TA',-62)
-    group('A','A',0);group('T','T',0)
+    group('A','T',-62);group('T','A',-62)
+    for ch in 'gjq':rules[ch,'j']=max(0,round((stem-90)*.84))
     group('A','OCGQU',-24);group('OCDG','A',-24)
     group('T','aegocqsuywzv',-78);group('T','mrnpij',-32)
     group('Y','aegocqs',-78);group('VW','aegocqs',-48)
@@ -65,7 +65,17 @@ def build(style,tt=True):
         if tt:
             pen=TTGlyphPen(None)
             p.draw(Cu2QuPen(pen,0.65))
-            glyphs[key]=pen.glyph()
+            glyph=pen.glyph()
+            # Remove zero-length straight segments introduced by integer rounding.
+            start=0
+            for i,end in enumerate(glyph.endPtsOfContours):
+                for j in range(end,start,-1):
+                    if glyph.flags[j]&glyph.flags[j-1]&1 and glyph.coordinates[j]==glyph.coordinates[j-1]:
+                        del glyph.coordinates[j]
+                        del glyph.flags[j]
+                        for n in range(i,len(glyph.endPtsOfContours)):glyph.endPtsOfContours[n]-=1
+                start=glyph.endPtsOfContours[i]+1
+            glyphs[key]=glyph
         else:
             pen=T2CharStringPen(w,None)
             p.draw(pen);glyphs[key]=pen.getCharString()
