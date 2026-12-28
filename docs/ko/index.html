@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JIT Sans 한국어 — JIT STUDIO</title>
+<meta name="description" content="JIT STUDIO의 기하학 서체 JIT Sans. 한글 11,172자와 영문을 여섯 굵기로 써 보고 데스크톱과 웹용 글꼴을 내려받으세요.">
+<link rel="preload" as="font" type="font/woff2" href="fonts/JITSans-Medium.woff2" crossorigin>
+<link rel="stylesheet" href="jit-sans.css"><link rel="stylesheet" href="site.css">
+<script defer src="data.js"></script><script defer src="site.js"></script>
+</head>
+<body id="top">
+<svg hidden xmlns="http://www.w3.org/2000/svg"><symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18M13 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol></svg>
+<header class="row">
+<a class="brand" href="#top"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M15 1h6v34h-6zM15 1h6v34h-6z" fill="currentColor"/><path id="arm" d="M15 1h6v34h-6z" fill="currentColor" transform="rotate(60 18 18)"/><use href="#arm" transform="rotate(60 18 18)"/></svg>JIT STUDIO</a>
+<nav><a href="#try">미리보기</a><a href="#weights">굵기</a><a href="variable/index.html">가변 글꼴</a><a href="#glyphs">문자표</a><a href="#about">소개</a><a class="language" lang="en" hreflang="en" href="../index.html">English</a></nav>
+<div class="tools"><button id="theme" aria-label="화면 테마 전환" title="화면 테마 전환"><span></span></button><a class="button" href="#download">다운로드 <svg class="down"><use href="#arrow"/></svg></a></div>
+</header>
+<main>
+<div id="hero">
+<div class="row small"><span>GEOMETRY. CLARITY. SIX.</span><span>JIT SANS &nbsp; / &nbsp; V0.2.0</span></div>
+<div class="title"><h1><span>나랏말싸미 듕귁에</span> <span>달아 문자와로 서르</span> <span>사맛디 아니할쎄...</span></h1></div>
+<div class="row meta"><div class="chooser"><button id="prev" aria-label="이전 굵기"><svg class="back"><use href="#arrow"/></svg></button><button id="next" aria-label="다음 굵기"><svg><use href="#arrow"/></svg></button><span id="current" aria-live="polite">Medium &nbsp; 500</span></div>
+<div id="steps" aria-label="첫 문장 굵기 선택"></div>
+<span class="note">한글과 영문 &nbsp; / &nbsp; 여섯 가지 굵기</span></div>
+</div>
+<section id="try">
+<div class="row"><h2>미리보기</h2><button class="reset" id="reset">초기화</button></div>
+<div class="controls">
+<label>굵기 <select id="weight"></select></label>
+<label>크기 <output id="sizeVal" for="size"></output><input type="range" id="size" min="12" max="192" step="1"></label>
+<label>자간 <output id="trackVal" for="track"></output><input type="range" id="track" min="-6" max="24"></label>
+<label class="tn"><input type="checkbox" id="tnum">숫자 폭 고정</label>
+</div>
+<textarea id="sample" aria-label="미리 볼 문장" maxlength="1000" placeholder="직접 입력해 보세요" spellcheck="false" rows="2"></textarea>
+<div class="row samples"><div><button id="korean" lang="ko">한글</button><button id="mixed" lang="ko">한영 혼합</button><button id="pangram">영문</button><button id="brand">스튜디오</button><button id="numbers">숫자</button></div><span id="status" role="status"></span></div>
+</section>
+<section id="weights"><div class="row"><h2>여섯 가지 굵기</h2><label class="compare"><input type="checkbox" id="mirror">내 문장으로 비교</label></div><div id="comparison"></div></section>
+<section id="glyphs">
+<div class="row"><h2>문자표</h2><span id="total">11,529자</span></div>
+<div class="lookup"><input type="search" placeholder="문자, 영문 이름 또는 U+ 코드 검색" id="find" aria-label="문자 검색">
+<select id="range" aria-label="문자 범위"><option value="all">모든 문자</option><option value="hangul">한글 음절</option><option value="jamo">한글 자모</option><option value="other">영문과 기호</option></select>
+<select id="gweight" aria-label="문자 굵기"></select></div>
+<div class="row pager"><button id="backPage">이전</button><select id="page" aria-label="문자표 페이지"></select><button id="nextPage">다음</button></div>
+<div class="catalog"><div class="inspect"><div id="char"></div><div id="code"></div><div id="name"></div><button id="insert">이 글자 써 보기 <svg><use href="#arrow"/></svg></button></div>
+<div id="grid"></div></div>
+</section>
+<section id="about">
+<div><p class="small">서체 이야기</p><h2>Rule of Six</h2>
+<p>JIT Sans는 JIT STUDIO가 만든 기하학 서체입니다. 숫자 6을 기준으로 글자의 비례를 정하고, 곧은 획과 부드러운 곡선을 조합했습니다.</p>
+<p>기본 격자의 한 칸은 6단위입니다. 둥근 영문자는 기준선보다 12단위 아래까지 내려와 곧은 글자와 나란히 보입니다. 가로획은 세로획보다 살짝 가늘게 그려 무게를 맞췄습니다.</p>
+<p lang="ko">현대 한글 11,172자와 조합형 자모 67자, 호환 자모 51자를 지원합니다. 받침과 모음에 따라 자모의 크기와 획을 조절했습니다.</p>
+<details><summary>지원 문자 범위</summary>
+<p>인쇄 가능한 ASCII, Latin-1과 추가 기호 225자. 한글 U+AC00–D7A3, U+1100–1112, U+1161–1175, U+11A8–11C2, U+3131–3163. 추가 기호 ₩、。〈〉《》「」『』【】※</p>
+<p lang="ko">옛한글, 한자, 일본어는 포함하지 않습니다. <a href="KOREAN.md" download>한글 설계와 사용 안내</a></p></details>
+<dl><div><dt>전각 단위</dt><dd>1200</dd></div><div><dt>대문자 높이</dt><dd>840</dd></div><div><dt>소문자 x 높이</dt><dd>600</dd></div></dl>
+</div>
+<figure><img src="six.svg" alt="Regular 숫자 6의 베지어 곡선과 제어점"><figcaption>REGULAR &nbsp; / &nbsp; U+0036</figcaption></figure>
+</section>
+<section id="download"><div class="row"><h2>다운로드</h2><span>V0.2.0</span></div>
+<a class="get" href="JIT-Sans-0.2.0.zip" download>한글과 영문 전체판 <svg class="down"><use href="#arrow"/></svg></a>
+<div class="row note"><span>정적 6종과 가변 글꼴 &nbsp; / &nbsp; TTF, OTF, WOFF2</span><a href="SHA256SUMS.txt" download>SHA-256</a></div>
+<p class="variable-link"><a href="JIT-Sans-Latin-0.2.0.zip" download>영문 전용판 다운로드 · 225자</a></p>
+<p class="variable-link"><a href="variable/index.html">가변 글꼴 미리보기와 다운로드 &nbsp; / &nbsp; 300–900</a></p>
+<div id="files"></div>
+<details><summary>컴퓨터에 설치하기</summary><p>압축을 푼 뒤 TTF와 OTF 중 한 형식만 설치하세요. Windows에서는 글꼴 파일을 선택하고 마우스 오른쪽 버튼을 눌러 설치를 선택합니다. macOS에서는 서체 관리자로 여세요. Linux에서는 ~/.local/share/fonts/에 복사한 뒤 fc-cache -f를 실행하세요.</p></details>
+<details><summary>웹에서 사용하기</summary><p>jit-sans.css와 fonts 폴더를 같은 위치에 두고 페이지에 스타일시트를 연결하세요. 글꼴 이름은 'JIT Sans'입니다. 한글이 필요할 때만 전체판을 불러오려면 latin과 fonts 폴더를 함께 두고 jit-split.css를 사용하세요. <a href="INSTALL.md" download>설치 안내 받기</a></p></details>
+<details><summary>라이선스</summary><p>JIT Sans는 SIL Open Font License 1.1에 따라 개인 및 상업 프로젝트에서 사용할 수 있습니다. 재배포할 때 저작권 고지와 라이선스 전문을 포함하세요. <a href="OFL.txt">라이선스 전문</a>.</p></details>
+</section></main>
+<footer class="row"><span>© 2026 JIT STUDIO</span><a href="#top">맨 위로 <svg class="up"><use href="#arrow"/></svg></a></footer>
+</body></html>

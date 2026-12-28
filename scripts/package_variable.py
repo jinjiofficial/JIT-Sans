@@ -39,9 +39,11 @@ for p in [src/'jit-variable.css',src/'JITSans-Variable.woff2',src/'JITSans-Varia
 home=Path('docs/index.html').read_text(encoding='utf8')
 nav=home[home.index('<nav>'):home.index('</nav>')+6]
 nav=nav.replace('href="#','href="../index.html#').replace('href="variable/index.html"','href="./index.html" aria-current="page"')
+nav=nav.replace('href="ko/index.html"','href="../ko/variable/index.html"')
 page=(src/'index.html').read_text(encoding='utf8').replace('<!-- site-nav -->',nav)
 page=page.replace('<!-- site-zip -->',f'<a href="{archive.name}" download>ZIP</a>')
 page=page.replace('<div class="logo">','<a href="../index.html" class="logo">').replace('JIT STUDIO</div>','JIT STUDIO</a>')
 page=page.replace('href="JITSans-Variable.ttf" download>Get TTF',f'href="{archive.name}" download>Get ZIP')
 page=page.replace(f'href="{archive.name}" download>ZIP','href="JITSans-Variable.ttf" download>TTF')
+page=page.replace('</style>', '@media(max-width:420px){nav{font-size:clamp(12px,3.4vw,14px)}}nav .language{font-weight:700;white-space:nowrap}</style>')
 (site/'index.html').write_bytes(page.encode('utf8'))

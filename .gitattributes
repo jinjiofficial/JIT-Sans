@@ -5,3 +5,4 @@ OFL.txt -text
 /variable/*.html -text
 /variable/*.md -text
 /variable/*.css -text
+/docs/ko/** -text

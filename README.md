@@ -2,6 +2,12 @@
 
 [Variable v0.2.0](https://jinjiofficial.github.io/JIT-Sans/variable/) · [가변 글꼴 설치와 빌드](variable/README.md) · [Variable ZIP](https://jinjiofficial.github.io/JIT-Sans/variable/JIT-Sans-Variable-0.2.0.zip)
 
+## 한국어
+
+[한국어 사이트](https://jinjiofficial.github.io/JIT-Sans/ko/) · [한글 가변 글꼴](https://jinjiofficial.github.io/JIT-Sans/ko/variable/) · [한영 전체판 ZIP](https://jinjiofficial.github.io/JIT-Sans/ko/JIT-Sans-0.2.0.zip)
+
+한국어판은 별도의 정적 사이트입니다. 한글 11,172음절을 포함한 정적 여섯 굵기와 가변 글꼴을 제공합니다. [설계 및 지원 범위](docs/ko/KOREAN.md)를 참고하세요.
+
 ## Static v0.1.0
 
 **GEOMETRY. CLARITY. SIX.**

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JIT Sans 가변 글꼴 — JIT STUDIO</title>
+<link rel="stylesheet" href="jit-variable.css">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f7f7f4;--fg:#121212;--line:#c8c8c5;--muted:#626261;--wt:647}
+:root.dark{--bg:#121212;--fg:#f6f6f1;--line:#444;--muted:#aaa}
+body{margin:0;font:500 16px/1.4 'JIT Sans Variable',sans-serif;font-synthesis:none;background:var(--bg);color:var(--fg)}
+header,main,footer{padding:0 5vw}
+header,footer,.row,.group,.axis,.toolbar,.actions,.line{display:flex;align-items:center;justify-content:space-between;gap:18px}
+nav{display:flex;gap:2.4vw;align-items:center}
+nav [aria-current]{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:960px){
+ header{flex-wrap:wrap}
+ nav{order:3;width:100%;border-top:1px solid var(--line);padding-top:12px;justify-content:space-between;font-size:clamp(12px,3.5vw,15px);gap:4px}
+}
+header{padding-block:24px;border-bottom:1px solid var(--line)}
+.logo{font-size:22px;font-weight:725;letter-spacing:-.04em;display:flex;align-items:center;gap:10px}
+svg{width:30px;height:30px}
+button,a,input,textarea{font:inherit;color:inherit;padding:0;border:0;background:transparent}
+button,a,input[type=range]{cursor:pointer}
+button:hover,a:hover{text-decoration:underline;text-underline-offset:4px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid;outline-offset:4px}
+a{text-decoration:none}
+#theme{width:22px;height:22px;border:1.5px solid;border-radius:50%;background:linear-gradient(90deg,var(--fg) 50%,var(--bg) 50%)}
+.download{background:var(--fg);color:var(--bg);padding:10px 20px;border-radius:48px}
+.hero{padding-block:4.3vw}
+.small{font-size:14px;letter-spacing:.045em}
+h1{font-weight:var(--wt);text-align:center;font-size:17.8vw;letter-spacing:-.012em;line-height:1.1;white-space:nowrap;margin:3.2vw 0 4.2vw}
+.axis{gap:3vw}
+.readout{display:flex;gap:18px;align-items:baseline}
+#value{font-size:clamp(48px,6vw,98px);font-variant-numeric:tabular-nums;letter-spacing:-.04em;font-weight:var(--wt);line-height:1.05}
+.rail{flex:1;position:relative;padding:0 10px}
+input[type=range]{display:block;width:100%;height:36px;appearance:none;background:linear-gradient(var(--fg),var(--fg)) center/100% 1px no-repeat}
+input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--fg);width:19px;height:19px;border-radius:50%}
+#weight{width:calc(100% + 18px);margin:0 -9px}
+.ticks{position:relative;height:27px}
+.ticks button{position:absolute;transform:translateX(-50%);color:var(--muted);font-size:14px}
+.ticks button[aria-pressed=true]{color:var(--fg);font-weight:750}
+#play{border:1px solid var(--line);border-radius:30px;padding:12px 18px;min-width:8em}
+.test{background:var(--fg);color:var(--bg);padding:4vw 5vw;margin:0 -5vw}
+.toolbar{gap:3vw;flex-wrap:wrap}
+.toolbar label,.actions{display:flex;gap:12px;align-items:center}
+.toolbar input[type=range]{background-image:linear-gradient(var(--bg),var(--bg));width:12vw}
+.toolbar input[type=range]::-webkit-slider-thumb{background:var(--bg);width:14px;height:14px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--bg)}
+textarea{resize:vertical;word-break:keep-all;width:100%;font-size:5.3vw;font-weight:var(--wt);line-height:1.25;display:block;margin:3vw 0;min-height:2.7em;border-radius:0;overflow-wrap:anywhere}
+#warning{font-size:14px}
+.compare{padding:5vw 0}
+h2{margin:0 0 3vw;font-weight:450;font-size:clamp(32px,4vw,76px);letter-spacing:-.045em}
+.line{padding:1.3vw 0;border-top:1px solid var(--line);font-size:4.15vw;letter-spacing:-.025em;cursor:pointer;width:100%}
+.line span:first-child{font-size:16px;width:8vw;letter-spacing:0;color:var(--muted);font-weight:500}
+.line span:last-child{font-variant-numeric:tabular-nums}
+footer{border-top:1px solid var(--line);padding-block:24px;flex-wrap:wrap}
+@media(max-width:720px){
+ body{font-size:16px}header{gap:12px}header .group{gap:8px}.logo{font-size:16px}.logo svg{width:23px}.small{font-size:11px}.toolbar{flex-wrap:wrap}.toolbar label{font-size:14px}
+ .group{gap:14px}.download{padding:8px 12px}.hero{padding-block:44px}h1{margin:40px 0}
+ .axis{flex-wrap:wrap;gap:20px}.rail{flex-basis:100%;order:3}.ticks button{font-size:11px}
+ .test{padding-block:36px}.toolbar{gap:14px}.toolbar input[type=range]{width:26vw}
+ textarea{margin:36px 0}.actions{gap:16px}.test .row{flex-wrap:wrap}
+ .compare{padding-block:44px}.line span:first-child{font-size:12px}.line{font-size:4.1vw;padding:15px 0;gap:8px}
+}
+
+nav .language{font-weight:700;white-space:nowrap}
+@media(max-width:960px){
+ header{height:auto;flex-wrap:wrap;padding-block:16px;gap:14px}
+ nav{order:3;width:100%;justify-content:space-between;gap:4px;font-size:14px;padding-top:12px;border-top:1px solid var(--line)}
+}
+@media(max-width:420px){nav{font-size:clamp(12px,3.4vw,14px)}}
+</style>
+<header><a href="../index.html" class="logo"><svg viewBox="0 0 36 36" aria-hidden="true"><g fill="currentColor"><rect id="bar" x="15" y="1" width="6" height="34"/><use href="#bar" transform="rotate(60 18 18)"/><use href="#bar" transform="rotate(120 18 18)"/></g></svg>JIT STUDIO</a><nav><a href="../index.html#try">미리보기</a><a href="../index.html#weights">굵기</a><a href="./index.html" aria-current="page">가변 글꼴</a><a href="../index.html#glyphs">문자표</a><a href="../index.html#about">소개</a><a class="language" lang="en" hreflang="en" href="../../variable/index.html">English</a></nav><div class="group"><button id="theme" aria-label="화면 테마 전환"></button><a class="download" href="JIT-Sans-Variable-0.2.0.zip" download>ZIP 받기</a></div></header>
+<main>
+<div class="hero">
+<div class="row small"><span>JIT SANS 가변 글꼴</span><span>V0.2.0 &nbsp; / &nbsp; 300–900</span></div>
+<h1>나랏말싸미</h1>
+<div class="axis"><div class="readout"><span class="small">굵기</span><output aria-live="off" id="value" for="weight">647</output></div>
+<div class="rail"><input type="range" id="weight" min="300" max="900" step="1" value="647" aria-label="굵기"><div class="ticks" id="ticks"></div></div>
+<button id="play">자동 재생</button></div></div>
+<section class="test">
+<div class="toolbar"><label>크기 <input type="range" id="size" min="12" max="170"><output id="px"></output></label>
+<label>자간 <input type="range" id="track" min="-6" max="18" value="-2"><output id="percent"></output></label>
+<label><input type="checkbox" id="tabular">숫자 폭 고정</label>
+<button id="reset">초기화</button></div>
+<textarea id="sample" maxlength="500" rows="2" aria-label="미리 볼 문장" spellcheck="false">나랏말싸미 듕귁에 달아 문자와로 서르 사맛디 아니할쎄...</textarea>
+<div class="row"><div class="actions"><button id="hangul">한글</button><button id="words">영문</button><button id="figs">숫자</button><button id="pairs">커닝</button></div><span id="warning" role="status"></span></div>
+</section>
+<section class="compare"><h2>하나의 축, 여섯 가지 기준 굵기</h2><div id="list"></div></section>
+</main>
+<footer><span>© 2026 JIT STUDIO</span><div class="group"><a href="JITSans-Variable.ttf" download>TTF</a><a href="JITSans-Variable.woff2" download>WOFF2</a><a href="OFL.txt">OFL 1.1</a></div></footer>
+<script>
+const $=id=>document.getElementById(id),root=document.documentElement, sample=$('sample');
+let frame=0;
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+root.classList.toggle('dark',matchMedia('(prefers-color-scheme:dark)').matches);
+motion.addEventListener('change',e=>{if(e.matches)stop()});
+function stop(){cancelAnimationFrame(frame);frame=0;$('play').textContent='자동 재생'}
+function apply(w){
+  root.style.setProperty('--wt',w);
+  $('weight').value=w;$('value').textContent=w;
+  document.querySelectorAll('.ticks button').forEach(b=>b.setAttribute('aria-pressed',b.textContent==w));
+}
+function edit(){
+  sample.style.fontSize=$('size').value+'px';$('px').textContent=$('size').value+' px';
+  sample.style.letterSpacing=$('track').value/100+'em';$('percent').textContent=$('track').value+'%';
+  sample.style.fontVariantNumeric=$('tabular').checked?'tabular-nums':'normal';
+  sample.style.height='auto';sample.style.height=Math.min(920,sample.scrollHeight+4)+'px';
+  $('warning').textContent=/[^\x20-\x7e\xa0-\xffıŒœŠšŸŽžƒˆ˜–—‘’‚“”„†‡•…‰‹›⁄€™−≈≠≤≥가-힣ᄀ-하-ᅵᆨ-ᇂㄱ-ㅣ₩、。〈〉《》「」『』【】※\n]/u.test(sample.value)?'지원하지 않는 문자는 대체 글꼴로 표시됩니다.':'위 문장을 직접 바꿔 보세요.';
+}
+function choose(w){stop();apply(w);edit()}
+for(const w of [300,400,500,600,700,800,900]){
+  const b=document.createElement('button');b.textContent=w;b.style.left=(w-300)/6+'%';
+  b.onclick=()=>choose(w);$('ticks').append(b)
+}
+for(const w of [300,375,400,475,500,550,600,647,700,800,900]){
+  const b=document.createElement('button');b.className='line';b.style.fontWeight=w;
+  b.innerHTML='<span>'+w+'</span><span>JIT 한글 Six</span><span>0123456789</span>';
+  b.onclick=()=>{choose(w);window.scrollTo(0,0)};$('list').append(b)
+}
+$('theme').onclick=()=>root.classList.toggle('dark');
+$('weight').onpointerdown=stop;
+$('weight').oninput=e=>choose(e.target.value);
+for(const id of ['size','track','sample','tabular'])$(id).oninput=edit;
+function animate(){
+  if(frame)return;
+  const begin=performance.now(),phase=Math.acos((600-$('weight').value)/300);
+  $('play').textContent='일시 정지';
+  function tick(now){apply(Math.round(600-300*Math.cos(phase+(now-begin)*Math.PI/3800)));frame=requestAnimationFrame(tick)}
+  frame=requestAnimationFrame(tick)
+}
+$('play').onclick=()=>{if(frame){stop();edit()}else animate()};
+function example(s){sample.value=s;edit()}
+$('hangul').onclick=()=>example('JIT STUDIO의 새로운 디자인 철학');
+$('words').onclick=()=>example('The quick brown fox jumps over the lazy dog.');
+$('figs').onclick=()=>example('0123456789\nIl1 O0 S5 B8 Z2');
+$('pairs').onclick=()=>example('AV VA AW WA To Ta Te\nYo Ya LT LY FA PA');
+function reset(){
+  $('track').value=-2;$('size').value=Math.round(Math.min(118,Math.max(32,innerWidth*.066)));
+  $('tabular').checked=false;sample.value=sample.defaultValue;choose(647);
+}
+$('reset').onclick=reset;reset();document.fonts.ready.then(edit);
+if(!motion.matches)animate();
+document.fonts.load('647 40px "JIT Sans Variable"').catch(()=>{$('warning').textContent='글꼴을 불러올 수 없습니다.'});
+</script></html>
+
